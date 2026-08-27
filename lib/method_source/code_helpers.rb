@@ -92,6 +92,8 @@ module MethodSource
     def extract_first_expression(lines, consume=0, &block)
       code = consume.zero? ? +"" : lines.slice!(0..(consume - 1)).join
 
+      return code if !code.empty? && complete_expression?(block ? block.call(code) : code)
+
       lines.each do |v|
         code << v
         return code if complete_expression?(block ? block.call(code) : code)
