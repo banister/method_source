@@ -1,5 +1,11 @@
 require 'spec_helper'
 
+# Documentation for a class whose instances define #name.
+class MethodSourceNamedInstance
+  def name; "instance name"; end
+  def work; end
+end
+
 describe MethodSource do
 
   describe "source_location (testing 1.8 implementation)" do
@@ -96,6 +102,11 @@ describe MethodSource do
 
   # if RUBY_VERSION =~ /1.9/ || is_rbx?
   describe "Lambdas and Procs" do
+    it "uses the class for a named ordinary instance" do
+      comment = MethodSourceNamedInstance.new.method(:work).class_comment
+      expect(comment).to eq("# Documentation for a class whose instances define #name.\n")
+    end
+
     it 'should return source for proc' do
       expect(MyProc.source).to eq(@proc_source)
     end

@@ -145,7 +145,7 @@ module MethodSource
         return comment
       end
 
-      if class_inst_or_module.respond_to?(:name)
+      if class_inst_or_module.is_a?(Module)
         const_name = class_inst_or_module.name
       else
         const_name = class_inst_or_module.class.name
