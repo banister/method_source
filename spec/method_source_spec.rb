@@ -1,5 +1,11 @@
 require 'spec_helper'
 
+# Documentation for the outer class.
+class MethodSourceShadowedClass
+  MethodSourceShadowedClass = Module.new
+  def work; end
+end
+
 describe MethodSource do
 
   describe "source_location (testing 1.8 implementation)" do
@@ -96,6 +102,11 @@ describe MethodSource do
 
   # if RUBY_VERSION =~ /1.9/ || is_rbx?
   describe "Lambdas and Procs" do
+    it "uses the absolute class name when a nested constant shadows it" do
+      comment = MethodSourceShadowedClass.new.method(:work).class_comment
+      expect(comment).to eq("# Documentation for the outer class.\n")
+    end
+
     it 'should return source for proc' do
       expect(MyProc.source).to eq(@proc_source)
     end
