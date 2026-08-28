@@ -5,6 +5,10 @@ describe MethodSource::CodeHelpers do
     @tester = Object.new.extend(MethodSource::CodeHelpers)
   end
 
+  it "returns a complete explicitly consumed prefix" do
+    expect(@tester.expression_at("7\n9\n", 1, consume: 1)).to eq("7\n")
+  end
+
   [
     ["p = '", "'"],
     ["def", "a", "(); end"],
