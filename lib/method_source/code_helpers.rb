@@ -52,7 +52,7 @@ module MethodSource
     def comment_describing(file, line_number)
       lines = file.is_a?(Array) ? file : file.each_line.to_a
 
-      extract_last_comment(lines[0..(line_number - 2)])
+      extract_last_comment(lines[0, line_number - 1])
     end
 
     # Determine if a string of code is a complete Ruby expression.
