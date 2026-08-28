@@ -5,6 +5,11 @@ describe MethodSource::CodeHelpers do
     @tester = Object.new.extend(MethodSource::CodeHelpers)
   end
 
+  it "does not read trailing comments for a first-line expression" do
+    lines = ["def first; end\n", "# unrelated tail\n"]
+    expect(@tester.comment_describing(lines, 1)).to eq("")
+  end
+
   [
     ["p = '", "'"],
     ["def", "a", "(); end"],
