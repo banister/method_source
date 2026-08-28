@@ -5,6 +5,11 @@ describe MethodSource::CodeHelpers do
     @tester = Object.new.extend(MethodSource::CodeHelpers)
   end
 
+  it "recognizes incomplete command-string delimiters" do
+    expect(@tester.complete_expression?("%x[word")).to be_falsy
+    expect(@tester.complete_expression?("`word")).to be_falsy
+  end
+
   [
     ["p = '", "'"],
     ["def", "a", "(); end"],
