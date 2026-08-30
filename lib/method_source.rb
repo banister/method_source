@@ -55,9 +55,15 @@ module MethodSource
     raise SourceNotFoundError, "Could not load source for #{name}: #{e.message}"
   end
 
-  # Clear cache.
-  def self.clear_cache
-    @lines_for_file = {}
+  # Clear cached source lines.
+  #
+  # @param [String, nil] file_name  The file to evict, or nil to clear all files.
+  def self.clear_cache(file_name=nil)
+    if file_name
+      @lines_for_file.delete(file_name) if @lines_for_file
+    else
+      @lines_for_file = {}
+    end
   end
 
   # @deprecated — use MethodSource::CodeHelpers#complete_expression?
@@ -174,4 +180,3 @@ class Proc
   include MethodSource::SourceLocation::ProcExtensions
   include MethodSource::MethodExtensions
 end
-

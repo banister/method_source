@@ -1,6 +1,36 @@
 require 'spec_helper'
+require 'tempfile'
 
 describe MethodSource do
+
+  describe ".clear_cache" do
+    it "can evict one file without clearing other cached files" do
+      first = Tempfile.new("method-source-first")
+      second = Tempfile.new("method-source-second")
+
+      first.write("first old\n")
+      second.write("second old\n")
+      first.flush
+      second.flush
+
+      expect(MethodSource.lines_for(first.path)).to eq(["first old\n"])
+      expect(MethodSource.lines_for(second.path)).to eq(["second old\n"])
+
+      File.write(first.path, "first new\n")
+      File.write(second.path, "second new\n")
+      MethodSource.clear_cache(first.path)
+
+      expect(MethodSource.lines_for(first.path)).to eq(["first new\n"])
+      expect(MethodSource.lines_for(second.path)).to eq(["second old\n"])
+
+      MethodSource.clear_cache
+      expect(MethodSource.lines_for(second.path)).to eq(["second new\n"])
+    ensure
+      MethodSource.clear_cache
+      first.close!
+      second.close!
+    end
+  end
 
   describe "source_location (testing 1.8 implementation)" do
     it 'should return correct source_location for a method' do
