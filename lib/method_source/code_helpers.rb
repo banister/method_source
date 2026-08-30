@@ -127,6 +127,7 @@ module MethodSource
         /embedded document meets end of file/, # =begin
         /unterminated (quoted string|string|regexp|list) meets end of file/, # "quoted string" is ironruby
         /can't find string ".*" anywhere before EOF/, # rbx and jruby
+        /expected a `}` to close the hash literal/, # prism
         /missing 'end' for/, /expecting kWHEN/ # rbx
       ]
 
