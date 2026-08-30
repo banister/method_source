@@ -10,6 +10,7 @@ describe MethodSource::CodeHelpers do
     ["def", "a", "(); end"],
     ["p = <<FOO", "lots", "and", "lots of", "foo", "FOO"],
     ["[", ":lets,", "'list',", "[/nested/", "], things ]"],
+    ["{audit:", "}"],
     ["abc =~ /hello", "/"],
     ["issue = %W/", "343/"],
     ["pouts(<<HI, 'foo", "bar", "HI", "baz')"],
