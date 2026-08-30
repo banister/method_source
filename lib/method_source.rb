@@ -152,6 +152,10 @@ module MethodSource
         class_inst_or_module = class_inst_or_module.class
       end
 
+      unless const_name
+        raise SourceNotFoundError, "Could not locate source for an anonymous class or module!"
+      end
+
       location = class_inst_or_module.const_source_location(const_name)
 
       MethodSource.comment_helper(location, defined?(name) ? name : inspect)
@@ -174,4 +178,3 @@ class Proc
   include MethodSource::SourceLocation::ProcExtensions
   include MethodSource::MethodExtensions
 end
-

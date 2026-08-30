@@ -123,6 +123,16 @@ describe MethodSource do
     it 'should return comment for class instance' do
       expect(C.new.method(:hello).class_comment).to eq(@class_comment)
     end
+
+    it 'should raise a source error for an anonymous class' do
+      anonymous_class = Class.new do
+        def hello; end
+      end
+
+      expect do
+        anonymous_class.instance_method(:hello).class_comment
+      end.to raise_error(MethodSource::SourceNotFoundError, /anonymous class/)
+    end
   end
   # end
   describe "Comment tests" do
